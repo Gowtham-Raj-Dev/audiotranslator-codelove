@@ -24,7 +24,7 @@ export const OG_IMAGE = {
 } as const;
 
 /** Google Analytics 4 measurement ID for this site (create a property, paste it here; empty = off). */
-export const GA_ID: string = "";
+export const GA_ID: string = "G-SYY2JPSHHB";
 
 /** The sister site: the same speech kept in its own language (transcripts with times). */
 export const SISTER = { name: "Audio to Text", url: "https://audiototext.codelove.in" } as const;
