@@ -43,11 +43,20 @@ export function DropZone({ onFile, accept = "audio/*,video/*,.opus,.ogg,.amr,.mk
       }}
     >
       <div className="dropzone-dash" />
+      {/* a little conversation in the corners */}
+      <div aria-hidden className="pointer-events-none absolute left-8 top-10 hidden md:block">
+        <span className="bubble bubble-in animate-float block !text-[13px] shadow-[var(--shadow-sm)]">வணக்கம்!</span>
+      </div>
+      <div aria-hidden className="pointer-events-none absolute bottom-12 right-8 hidden md:block">
+        <span className="bubble bubble-out animate-float block !text-[13px]" style={{ animationDelay: "1s" }}>
+          Hello!
+        </span>
+      </div>
       <div className="relative flex flex-col items-center">
-        <span className="animate-float relative flex h-16 w-16 items-center justify-center rounded-2xl bg-[color:var(--accent)] text-white shadow-[0_18px_40px_-16px_var(--accent)]">
+        <span className="animate-float relative flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[color:var(--accent)] text-white shadow-[0_18px_40px_-14px_var(--accent)] ring-8 ring-[color:var(--accent-soft)]">
           <UploadCloud className="h-7 w-7" />
         </span>
-        <h2 className="mt-6 text-[21px] font-bold tracking-tight sm:text-[25px]">{title}</h2>
+        <h2 className="mt-6 text-[23px] font-bold sm:text-[28px]">{title}</h2>
         <p className="mt-2 max-w-md text-[14px] leading-relaxed text-[color:var(--muted)]">{subtitle}</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <button type="button" className="btn btn-primary h-12 px-6 text-[15px]" onClick={() => input.current?.click()}>

@@ -5,16 +5,19 @@ import { Logo } from "@/components/Logo";
 import { SITE, NAV_LINKS, NETWORK_LINKS, SISTER } from "@/lib/site";
 import { LANDINGS } from "@/lib/landings";
 
-const linkCls = "group inline-flex items-center gap-1 text-sm text-[color:var(--muted)] transition-colors hover:text-[color:var(--fg)]";
+const linkCls = "group inline-flex items-center gap-1 rounded-full text-sm font-medium text-[color:var(--muted)] transition-colors hover:text-[color:var(--accent-hover)]";
+const pillCls = "inline-flex items-center rounded-full border border-[color:var(--border)] bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[color:var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[color:var(--accent-line)] hover:bg-[color:var(--accent-soft)] hover:text-[color:var(--accent-hover)]";
 const arrow = <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />;
 
 export function Footer() {
   const tools = [...NAV_LINKS.map((l) => ({ label: l.label, href: l.href })), ...LANDINGS.filter((l) => l.kind === "use").map((l) => ({ label: l.menu, href: `/${l.slug}/` }))];
   const langs = LANDINGS.filter((l) => l.kind === "language").map((l) => ({ label: l.menu, href: `/${l.slug}/` }));
   return (
-    <footer className="no-print relative z-10 mt-12 w-full border-t border-[color:var(--border)] bg-[color:var(--bg-alt)]">
-      <div className="wrap pb-8 pt-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <footer className="no-print relative z-10 mt-12 w-full">
+      <div className="wrap pb-8">
+        <div className="relative overflow-hidden rounded-[36px] border border-[color:var(--border)] bg-[color:var(--bg-alt)] p-6 sm:rounded-[40px] sm:p-10">
+          <div aria-hidden className="blob blob-a -right-24 -top-24 h-72 w-72" />
+          <div className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="max-w-sm sm:col-span-2 lg:col-span-1">
             <a href="/" aria-label="Audio Translator home">
               <Logo />
@@ -23,11 +26,11 @@ export function Footer() {
               Translate Tamil and other audio or video into English text, subtitles and an English voice. Free, private, and it runs in your browser.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <span className="chip">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" /> No uploads to us
+              <span className="chip chip-soft">
+                <ShieldCheck className="h-3.5 w-3.5" /> No uploads to us
               </span>
-              <span className="chip">
-                <Lock className="h-3.5 w-3.5 text-[color:var(--accent)]" /> No sign-up
+              <span className="chip chip-soft">
+                <Lock className="h-3.5 w-3.5" /> No sign-up
               </span>
             </div>
           </div>
@@ -36,7 +39,7 @@ export function Footer() {
           <FooterCol title="By language" links={langs} />
 
           <div>
-            <h3 className="label !text-[color:var(--fg)]">Get in touch</h3>
+            <h3 className="font-display text-[15px] font-bold">Get in touch</h3>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <a href="/about/" className={linkCls}>
@@ -70,16 +73,17 @@ export function Footer() {
               </li>
             </ul>
           </div>
+          </div>
         </div>
 
         {/* CodeLove network, same as every CodeLove site */}
-        <div className="mt-12 grid gap-10 border-t border-[color:var(--border)] pt-8 lg:grid-cols-[1fr_auto] lg:items-start">
+        <div className="mt-10 grid gap-10 px-1 lg:grid-cols-[1fr_auto] lg:items-start">
           <nav aria-label="CodeLove network">
-            <h3 className="label !text-[color:var(--fg)]">CodeLove network</h3>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-4">
+            <h3 className="font-display text-[15px] font-bold">CodeLove network</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
               {NETWORK_LINKS.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} title={l.title} target="_blank" rel="noopener" className={linkCls}>
+                  <a href={l.href} title={l.title} target="_blank" rel="noopener" className={pillCls}>
                     {l.label}
                   </a>
                 </li>
@@ -95,7 +99,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[color:var(--border)] pt-6 text-sm text-[color:var(--muted)] sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-full border border-[color:var(--border)] px-5 py-4 text-sm text-[color:var(--muted)] max-sm:rounded-[28px] sm:flex-row sm:px-6">
           <p className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <span>
               © {new Date().getFullYear()} {SITE.name}. All rights reserved.
@@ -128,7 +132,7 @@ export function Footer() {
 function FooterCol({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
   return (
     <div>
-      <h3 className="label !text-[color:var(--fg)]">{title}</h3>
+      <h3 className="font-display text-[15px] font-bold">{title}</h3>
       <ul className="mt-4 space-y-2.5">
         {links.map((l) => (
           <li key={l.href}>

@@ -67,7 +67,7 @@ export function TranscriptView({ segments, onChange, active, onSeek, fileName, d
   };
 
   return (
-    <div className="flex min-w-0 flex-col rounded-[20px] border border-[color:var(--border)] bg-white">
+    <div className="box flex min-w-0 flex-col">
       {/* toolbar */}
       <div className="flex flex-wrap items-center gap-2 border-b border-[color:var(--border)] p-3">
         <div className="relative min-w-[150px] flex-1">
@@ -105,10 +105,10 @@ export function TranscriptView({ segments, onChange, active, onSeek, fileName, d
       {/* lines */}
       <div ref={list} className="relative max-h-[62vh] min-h-[260px] overflow-y-auto p-2 sm:p-3">
         {dual ? (
-          <div className="sticky top-0 z-10 mb-1 hidden grid-cols-[auto_1fr_1fr] gap-3 rounded-xl bg-white/95 px-3 py-2 backdrop-blur sm:grid">
+          <div className="sticky top-0 z-10 mb-1 hidden grid-cols-[auto_1fr_1fr] items-center gap-3 rounded-full bg-white/95 px-3 py-2 backdrop-blur sm:grid">
             <span className="w-14" />
-            <span className="label">{dual.from}</span>
-            <span className="label !text-[color:var(--accent)]">{dual.to}</span>
+            <span className="w-fit rounded-full bg-[color:var(--bubble)] px-3 py-1 text-[12px] font-bold text-[color:var(--muted)]">{dual.from}</span>
+            <span className="w-fit rounded-full bg-[color:var(--accent)] px-3 py-1 text-[12px] font-bold text-white">{dual.to}</span>
           </div>
         ) : null}
         {segments.map((s, i) => {
@@ -128,7 +128,7 @@ export function TranscriptView({ segments, onChange, active, onSeek, fileName, d
               ) : null}
               <div className="min-w-0">
                 {s.speaker ? (
-                  <button onClick={() => renameSpeaker(s.speaker!)} className="mb-0.5 inline-flex items-center gap-1 rounded-md text-[12px] font-bold text-[color:var(--accent)] hover:underline" title="Rename speaker">
+                  <button onClick={() => renameSpeaker(s.speaker!)} className="mb-0.5 inline-flex items-center gap-1 rounded-full text-[12px] font-bold text-[color:var(--accent)] hover:underline" title="Rename speaker">
                     <UserRound className="h-3 w-3" /> {s.speaker}
                   </button>
                 ) : null}
@@ -136,7 +136,7 @@ export function TranscriptView({ segments, onChange, active, onSeek, fileName, d
               </div>
               {dual ? (
                 <div className={`min-w-0 ${times ? "col-start-2 sm:col-start-auto" : ""}`}>
-                  <Editable text={s.translation ?? ""} q={q} onCommit={(v) => edit(i, "translation", v)} className="font-medium text-[color:var(--accent)] sm:text-[color:var(--fg)]" />
+                  <Editable text={s.translation ?? ""} q={q} onCommit={(v) => edit(i, "translation", v)} className="seg-tr font-medium" />
                 </div>
               ) : null}
             </div>
@@ -240,18 +240,18 @@ function DownloadMenu({ segments, fileName, dual }: { segments: Segment[]; fileN
         <Download className="h-4 w-4" /> Download <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="animate-pop absolute bottom-full right-0 z-30 mb-2 w-[270px] rounded-2xl border border-[color:var(--border)] bg-white p-1.5 shadow-[var(--shadow-lg)]">
+        <div className="animate-pop absolute bottom-full right-0 z-30 mb-2 w-[270px] rounded-[26px] border border-[color:var(--border)] bg-white p-2 shadow-[var(--shadow-lg)]">
           {dual ? (
-            <div className="m-1 mb-2 grid grid-cols-3 gap-1 rounded-xl bg-[color:var(--card-alt)] p-1 text-[12px] font-semibold">
+            <div className="m-1 mb-2 grid grid-cols-3 gap-1 rounded-full bg-[color:var(--card-alt)] p-1 text-[12px] font-bold">
               {(["translation", "text", "both"] as Which[]).map((w) => (
-                <button key={w} onClick={() => setWhich(w)} className={`rounded-lg py-1.5 transition-colors ${which === w ? "bg-white text-[color:var(--fg)] shadow-sm" : "text-[color:var(--muted)]"}`}>
+                <button key={w} onClick={() => setWhich(w)} className={`rounded-full py-1.5 transition-colors ${which === w ? "bg-white text-[color:var(--accent-hover)] shadow-sm" : "text-[color:var(--muted)]"}`}>
                   {w === "translation" ? "English" : w === "text" ? "Original" : "Both"}
                 </button>
               ))}
             </div>
           ) : null}
           {EXPORTS.map((e) => (
-            <button key={e.id} onClick={() => save(e.id)} className="flex w-full flex-col rounded-xl px-3 py-2 text-left transition-colors hover:bg-[color:var(--card-alt)]">
+            <button key={e.id} onClick={() => save(e.id)} className="flex w-full flex-col rounded-[18px] px-3.5 py-2 text-left transition-colors hover:bg-[color:var(--accent-soft)]">
               <span className="text-[13.5px] font-semibold">{e.label}</span>
               <span className="text-[12px] text-[color:var(--subtle)]">{e.hint}</span>
             </button>

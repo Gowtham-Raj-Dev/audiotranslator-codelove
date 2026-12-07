@@ -89,13 +89,14 @@ export function VoicePanel({ segments, file, duration, video }: { segments: Segm
   };
 
   return (
-    <div className="rounded-[20px] border border-[color:var(--border)] bg-white p-4">
-      <div className="flex items-center gap-2">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[color:var(--accent-soft)] text-[color:var(--accent)]">
+    <div className="box relative overflow-hidden p-4 sm:p-5">
+      <div aria-hidden className="pointer-events-none absolute -right-10 -top-14 h-24 w-24 rounded-full bg-[color:var(--accent-soft)]" />
+      <div className="relative flex items-center gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[color:var(--accent)] text-white shadow-[var(--shadow-glow)]">
           <Mic2 className="h-4 w-4" />
         </span>
         <div>
-          <p className="text-[14.5px] font-bold">English audio</p>
+          <p className="font-display text-[16px] font-bold">English audio</p>
           <p className="text-[12px] text-[color:var(--subtle)]">{video ? "The sound of your video, spoken in English" : "Your audio, spoken in English"} · free, on your device</p>
         </div>
       </div>
@@ -103,16 +104,16 @@ export function VoicePanel({ segments, file, duration, video }: { segments: Segm
       <div className="mt-4 space-y-3">
         <Select label="Voice" value={voice} onChange={setVoice} options={VOICES.map((v) => ({ value: v.id, label: v.label, hint: v.hint }))} />
         <div>
-          <p className="label mb-1.5">Timing</p>
+          <p className="label mb-1.5 px-1">Timing</p>
           <Segmented<Timing> value={timing} onChange={setTiming} options={[{ value: "match", label: "In sync" }, { value: "natural", label: "Natural" }]} />
-          <p className="mt-1.5 text-[11.5px] leading-snug text-[color:var(--subtle)]">
+          <p className="mt-1.5 px-1 text-[11.5px] leading-snug text-[color:var(--subtle)]">
             {timing === "match"
               ? "Each English line starts when the original line did and fits in the same time (long lines are spoken a little faster), so the audio stays in sync."
               : "Lines follow one another with short pauses, like a narration. Shorter, but not in time with the original."}
           </p>
         </div>
         <div>
-          <p className="label mb-1.5">Speed</p>
+          <p className="label mb-1.5 px-1">Speed</p>
           <Segmented<string> value={speed} onChange={setSpeed} options={["0.9", "1", "1.1", "1.25"].map((s) => ({ value: s, label: `${s}×` }))} />
         </div>
       </div>
@@ -157,7 +158,7 @@ export function VoicePanel({ segments, file, duration, video }: { segments: Segm
             </button>
           </div>
           {video ? (
-            <details className="group rounded-2xl bg-[color:var(--bg-alt)] p-3">
+            <details className="group rounded-[22px] border border-[color:var(--border)] bg-[color:var(--bg-alt)] p-3.5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[12.5px] font-semibold">
                 <span className="flex items-center gap-2">
                   <Clapperboard className="h-4 w-4 text-[color:var(--muted)]" /> Optional: put it back on the video

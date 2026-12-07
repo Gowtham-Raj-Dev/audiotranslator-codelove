@@ -76,7 +76,7 @@ export function Player({ url, video, peaks, media, onTime, marks = [] }: Props) 
   const pct = dur ? (time / dur) * 100 : 0;
 
   return (
-    <div className="overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-white">
+    <div className="box overflow-hidden">
       {video ? (
         <video ref={media as RefObject<HTMLVideoElement>} src={url} playsInline preload="metadata" className="aspect-video w-full bg-black object-contain" onClick={toggle} />
       ) : (

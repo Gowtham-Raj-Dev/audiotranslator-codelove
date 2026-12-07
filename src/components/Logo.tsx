@@ -18,10 +18,10 @@ export function Logo({ sub = true }: { sub?: boolean }) {
         <LogoMark className="h-8 w-8 sm:h-9 sm:w-9" />
       </span>
       <span className="flex flex-col leading-none">
-        <span className="text-[16px] font-extrabold tracking-tight sm:text-[17px]">
+        <span className="font-display text-[16.5px] font-bold tracking-tight sm:text-[18px]">
           Audio <span className="accent-text">Translator</span>
         </span>
-        {sub ? <span className="mt-1 text-[10px] font-medium text-[color:var(--subtle)]">by CodeLove</span> : null}
+        {sub ? <span className="mt-1 text-[10px] font-semibold text-[color:var(--subtle)]">by CodeLove</span> : null}
       </span>
     </span>
   );

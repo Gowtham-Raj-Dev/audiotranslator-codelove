@@ -4,6 +4,7 @@ import { FaqSection, HowItWorks, Prose, SisterCta } from "@/components/Sections"
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { getLanding, LANDINGS } from "@/lib/landings";
+import { getLanguage } from "@/lib/engine/languages";
 import { pageMeta, toolJsonLd } from "@/lib/seo";
 
 export function landingMeta(slug: string) {
@@ -18,7 +19,7 @@ export function LandingPage({ slug }: { slug: string }) {
   return (
     <>
       <JsonLd data={toolJsonLd({ name: l.h1, description: l.description, path: `/${slug}/` })} />
-      <ToolPage eyebrow={l.menu} h1={l.h1} intro={l.intro}>
+      <ToolPage eyebrow={l.menu} h1={l.h1} intro={l.intro} from={l.language === "auto" ? "Any language" : getLanguage(l.language).native}>
         <Translator defaultSource={l.language} videoFirst={l.video} />
       </ToolPage>
       <div className="wrap">
@@ -27,10 +28,10 @@ export function LandingPage({ slug }: { slug: string }) {
         <FaqSection faqs={l.faqs} />
         <section className="py-10">
           <Reveal>
-            <h2 className="text-center text-[22px] font-extrabold">More free tools</h2>
+            <h2 className="text-center text-[24px] font-extrabold">More free tools</h2>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               {[{ slug: "", menu: "Audio translator" }, ...related].map((x) => (
-                <a key={x.slug} href={`/${x.slug ? `${x.slug}/` : ""}`} className="rounded-full border border-[color:var(--border)] px-3.5 py-1.5 text-[13px] font-medium text-[color:var(--muted)] transition-colors hover:border-[color:var(--accent-line)] hover:text-[color:var(--accent)]">
+                <a key={x.slug} href={`/${x.slug ? `${x.slug}/` : ""}`} className="rounded-full bg-[color:var(--accent-soft)] px-4 py-2 text-[13.5px] font-semibold text-[color:var(--accent-hover)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[color:var(--accent)] hover:text-white">
                   {x.menu}
                 </a>
               ))}

@@ -178,26 +178,26 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
         <div className="panel animate-pop p-4 sm:p-6">
           <FileRow file={file} duration={duration} onRemove={reset} />
           {video ? (
-            <p className="mt-4 rounded-xl bg-[color:var(--accent-soft)] px-3 py-2 text-[12.5px] font-medium text-[color:var(--accent)]">
+            <p className="mt-4 rounded-[20px] bg-[color:var(--accent-soft)] px-4 py-2.5 text-[12.5px] font-semibold text-[color:var(--accent-hover)]">
               Video: only its sound is used. We take the audio out, translate it, and give you English text, subtitles and English audio.
             </p>
           ) : null}
           <div className="mt-6 grid items-end gap-3 md:grid-cols-[1fr_auto_1fr]">
             <div>
-              <p className="label mb-2">From (spoken)</p>
+              <p className="label mb-2 px-1">From (spoken)</p>
               <Select label="Spoken language" value={source} onChange={setSource} searchable options={SOURCES.map((l) => ({ value: l.id, label: l.label, hint: l.id === "auto" || l.native === l.label ? undefined : l.native }))} />
             </div>
-            <span className="mx-auto mb-2 hidden h-9 w-9 items-center justify-center rounded-full bg-[color:var(--accent-soft)] text-[color:var(--accent)] md:flex">
+            <span className="mx-auto mb-1 hidden h-10 w-10 items-center justify-center rounded-full bg-[color:var(--accent)] text-white shadow-[var(--shadow-glow)] md:flex">
               <ArrowRight className="h-4 w-4" />
             </span>
             <div>
-              <p className="label mb-2">To</p>
+              <p className="label mb-2 px-1">To</p>
               <Select label="Translate to" value={target} onChange={setTarget} searchable options={TARGETS.map((t) => ({ value: t, label: t, hint: t === "English" ? "text + voice" : "text" }))} />
             </div>
           </div>
 
           <div className="mt-5">
-            <p className="label mb-2">Engine</p>
+            <p className="label mb-2 px-1">Engine</p>
             <Segmented<Engine>
               value={realEngine}
               onChange={(v) => {
@@ -210,7 +210,7 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
                 { value: "free", label: <><Zap className="h-3.5 w-3.5" /> Free · on device</> },
               ]}
             />
-            <p className="mt-2 text-[12.5px] text-[color:var(--subtle)]">
+            <p className="mt-2 px-1 text-[12.5px] text-[color:var(--subtle)]">
               {realEngine === "gemini"
                 ? key
                   ? "Shows the original and the translation side by side. Natural, meaning-first English. Uses your own free key."
@@ -220,14 +220,14 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
           </div>
 
           {realEngine === "gemini" && !key ? (
-            <button className="mt-4 text-[13px] font-semibold text-[color:var(--accent)] underline underline-offset-2" onClick={openKeyDialog}>
+            <button className="mt-4 rounded-full bg-[color:var(--accent-soft)] px-4 py-2 text-[13px] font-bold text-[color:var(--accent-hover)] transition-colors hover:bg-[color:var(--accent-tint)]" onClick={openKeyDialog}>
               Add your free key →
             </button>
           ) : null}
 
           {error ? <ErrorBox text={error} /> : null}
 
-          <button className="btn btn-primary mt-6 w-full py-3.5 text-[16px]" onClick={start}>
+          <button className="btn btn-primary mt-6 w-full py-4 text-[16px]" onClick={start}>
             <Languages className="h-5 w-5" /> Translate to {target} <ArrowRight className="h-4 w-4" />
           </button>
         </div>
@@ -236,7 +236,7 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
       {stage === "working" && file && (
         <div className="panel animate-pop p-5 sm:p-7">
           <div className="flex items-center gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center gap-[3px] rounded-2xl bg-[color:var(--accent-soft)]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center gap-[3px] rounded-full bg-[color:var(--accent-soft)]">
               {[0, 0.15, 0.3, 0.45, 0.2].map((d, i) => (
                 <span key={i} className="wave-bar h-6 w-[3px] rounded-full bg-[color:var(--accent)]" style={{ animationDelay: `${d}s` }} />
               ))}
@@ -255,11 +255,11 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
           <div className="mt-5 max-h-[280px] space-y-1 overflow-y-auto">
             {segments.length ? (
               segments.slice(-30).map((s) => (
-                <div key={s.id} className="animate-fade-up grid grid-cols-[auto_1fr] gap-x-3 rounded-xl px-2 py-1.5">
-                  <span className="seg-time !px-0">{clock(s.start)}</span>
-                  <span className="text-[14.5px] leading-relaxed">
-                    {usedEngine === "gemini" ? <span className="block text-[color:var(--muted)]">{s.text}</span> : null}
-                    <span className="block font-medium">{s.translation}</span>
+                <div key={s.id} className="animate-bubble grid grid-cols-[auto_1fr] items-start gap-x-3 px-1 py-1">
+                  <span className="seg-time">{clock(s.start)}</span>
+                  <span className="flex min-w-0 flex-col gap-1.5 text-[14.5px] leading-relaxed">
+                    {usedEngine === "gemini" ? <span className="bubble bubble-in w-fit !py-2">{s.text}</span> : null}
+                    <span className="bubble w-fit self-end rounded-br-[8px] bg-[color:var(--accent-soft)] !py-2 font-medium text-[color:var(--fg)]">{s.translation}</span>
                   </span>
                 </div>
               ))
@@ -267,8 +267,8 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
               <div className="space-y-2.5 py-1">
                 {[90, 70, 82].map((w, i) => (
                   <div key={i} className="flex items-center gap-3">
-                    <span className="shimmer h-5 w-12 rounded-md" />
-                    <span className="shimmer h-5 rounded-md" style={{ width: `${w}%` }} />
+                    <span className="shimmer h-6 w-14 rounded-full" />
+                    <span className="shimmer h-8 rounded-full" style={{ width: `${w}%` }} />
                   </div>
                 ))}
               </div>
@@ -282,13 +282,13 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
 
       {stage === "done" && file && (
         <div className="animate-fade-up grid items-start gap-4 lg:grid-cols-[380px_1fr]">
-          <div className="space-y-3 lg:sticky lg:top-20">
+          <div className="space-y-3 lg:sticky lg:top-24">
             <Player url={url} video={video} peaks={peaks} media={media} onTime={setTime} marks={segments.map((s) => s.start)} />
             {target === "English" ? <VoicePanel segments={segments} file={file} duration={duration} video={video} /> : null}
-            <div className="rounded-[20px] border border-[color:var(--border)] bg-white p-4">
+            <div className="box p-4 sm:p-5">
               <FileRow file={file} duration={duration} small />
               <div className="mt-3 flex flex-wrap gap-2">
-                <span className="chip">{usedEngine === "gemini" ? "Gemini" : "Free engine"}</span>
+                <span className="chip chip-soft">{usedEngine === "gemini" ? "Gemini" : "Free engine"}</span>
                 <span className="chip">
                   {srcLabel} → {target}
                 </span>
@@ -326,7 +326,7 @@ function FileRow({ file, duration, onRemove, small }: { file: File; duration: nu
   const Icon = isVideoFile(file) ? FileVideo : FileAudio;
   return (
     <div className="flex items-center gap-3">
-      <span className={`flex shrink-0 items-center justify-center rounded-2xl bg-[color:var(--accent-soft)] text-[color:var(--accent)] ${small ? "h-10 w-10" : "h-12 w-12"}`}>
+      <span className={`flex shrink-0 items-center justify-center rounded-full bg-[color:var(--accent-soft)] text-[color:var(--accent)] ${small ? "h-10 w-10" : "h-12 w-12"}`}>
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0 flex-1">
@@ -348,7 +348,7 @@ function FileRow({ file, duration, onRemove, small }: { file: File; duration: nu
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="animate-pop mt-5 flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-[13.5px] text-red-800">
+    <div className="animate-pop mt-5 flex gap-3 rounded-[22px] border border-red-200 bg-red-50 p-4 text-[13.5px] text-red-800">
       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{text}</span>
     </div>

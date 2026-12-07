@@ -48,9 +48,9 @@ export function Select({ value, options, onChange, label, searchable, className 
         <ChevronDown className={`h-4 w-4 shrink-0 text-[color:var(--subtle)] transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="animate-pop absolute left-0 right-0 z-40 mt-2 overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white shadow-[var(--shadow-lg)]">
+        <div className="animate-pop absolute left-0 right-0 z-40 mt-2 overflow-hidden rounded-[24px] border border-[color:var(--border)] bg-white shadow-[var(--shadow-lg)]">
           {searchable ? (
-            <div className="flex items-center gap-2 border-b border-[color:var(--border)] px-3">
+            <div className="m-1.5 mb-0 flex items-center gap-2 rounded-full bg-[color:var(--card-alt)] px-3.5">
               <Search className="h-4 w-4 text-[color:var(--subtle)]" />
               <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…" className="h-10 w-full bg-transparent text-[14px] outline-none" />
             </div>
@@ -66,7 +66,7 @@ export function Select({ value, options, onChange, label, searchable, className 
                     onChange(o.value);
                     setOpen(false);
                   }}
-                  className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-[14px] transition-colors ${o.value === value ? "bg-[color:var(--accent-soft)] text-[color:var(--accent)]" : "hover:bg-[color:var(--card-alt)]"}`}
+                  className={`flex w-full items-center gap-2 rounded-full px-3.5 py-2 text-left text-[14px] transition-colors ${o.value === value ? "bg-[color:var(--accent-soft)] text-[color:var(--accent-hover)]" : "hover:bg-[color:var(--bg-alt)]"}`}
                 >
                   {o.icon}
                   <span className="font-medium">{o.label}</span>

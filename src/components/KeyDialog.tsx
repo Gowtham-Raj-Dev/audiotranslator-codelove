@@ -84,16 +84,16 @@ export function KeyDialog() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="key-title"
-        className="panel animate-pop max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-b-none p-5 sm:rounded-b-[24px] sm:p-7"
+        className="panel animate-pop max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-b-none p-5 sm:rounded-b-[32px] sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[color:var(--accent-soft)] text-[color:var(--accent)]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[color:var(--accent)] text-white shadow-[var(--shadow-glow)]">
               <KeyRound className="h-5 w-5" />
             </span>
             <div>
-              <h2 id="key-title" className="text-[19px] font-bold">Your free Gemini key</h2>
+              <h2 id="key-title" className="text-[21px] font-bold">Your free Gemini key</h2>
               <p className="text-[13px] text-[color:var(--muted)]">Turns on the most accurate engine. Free from Google.</p>
             </div>
           </div>
@@ -103,7 +103,7 @@ export function KeyDialog() {
         </div>
 
         {saved ? (
-          <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3">
+          <div className="mt-5 flex items-center justify-between gap-3 rounded-full border border-emerald-200 bg-emerald-50 py-2 pl-5 pr-2">
             <span className="flex items-center gap-2 text-[13.5px] font-semibold text-emerald-800">
               <CheckCircle2 className="h-4 w-4" /> Saved: <span className="font-mono font-medium">{maskKey(saved)}</span>
             </span>
@@ -119,10 +119,10 @@ export function KeyDialog() {
           </div>
         ) : null}
 
-        <ol className="mt-6 space-y-3">
+        <ol className="mt-6 space-y-2.5">
           {STEPS.map((s, i) => (
-            <li key={s.t} className="flex gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[color:var(--fg)] text-[12px] font-bold text-white">{i + 1}</span>
+            <li key={s.t} className="flex gap-3 rounded-[22px] bg-[color:var(--bg-alt)] p-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[color:var(--accent)] text-[12px] font-bold text-white">{i + 1}</span>
               <span>
                 <span className="block text-[14px] font-semibold">{s.t}</span>
                 <span className="block text-[13px] text-[color:var(--muted)]">{s.d}</span>
@@ -135,7 +135,7 @@ export function KeyDialog() {
           Open Google AI Studio <ExternalLink className="h-4 w-4" />
         </a>
 
-        <label htmlFor="gkey" className="label mt-6 block">
+        <label htmlFor="gkey" className="label mt-6 block px-1">
           {saved ? "Replace with a new key" : "Paste your key"}
         </label>
         <div className="mt-2 flex gap-2">
@@ -156,7 +156,7 @@ export function KeyDialog() {
         {err ? <p className="animate-fade-in mt-2 text-[13px] font-medium text-red-600">{err}</p> : null}
         {models.length ? <p className="animate-fade-in mt-2 text-[12.5px] text-emerald-700">Key works. Using {models[0]}.</p> : null}
 
-        <p className="mt-5 flex gap-2 rounded-2xl bg-[color:var(--bg-alt)] p-3.5 text-[12.5px] leading-relaxed text-[color:var(--muted)]">
+        <p className="mt-5 flex gap-2 rounded-[22px] bg-[color:var(--accent-soft)] p-4 text-[12.5px] leading-relaxed text-[color:var(--muted)]">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
           <span>
             The key is saved only in this browser. Your audio goes straight from your device to Google, never to our server. On Google&apos;s free tier there is a daily limit, and Google may use free-tier data to improve its products.{" "}
