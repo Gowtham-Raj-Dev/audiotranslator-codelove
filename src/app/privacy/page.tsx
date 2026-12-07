@@ -18,7 +18,7 @@ export default function Page() {
       <h2>Your Gemini API key</h2>
       <p>If you add a key, it is stored only in your browser&apos;s local storage on this device and sent only to Google. You can remove it at any time with the key button at the top of the page.</p>
       <h2>Speech models</h2>
-      <p>The Free engine and the English voice download open models (Whisper and Kokoro) from Hugging Face (huggingface.co) the first time you use them and keep them in your browser&apos;s cache. The voice, and any dubbed video, are made on your device. These downloads contain no data about you or your files.</p>
+      <p>The Free engine and the English voice download open models (Whisper and Kokoro) from Hugging Face (huggingface.co) the first time you use them and keep them in your browser&apos;s cache. The English audio (and a video with it, if you ask for one) is made on your device. These downloads contain no data about you or your files.</p>
       <h2>Analytics and ads</h2>
       <p>
         We count visits with Google Analytics and our own simple counter (admin.codelove.in) to see which pages are used. These record pages visited, rough location, device type and clicks, never file contents or text. The site may show Google AdSense ads; Google may use cookies to show them. You can control ad personalisation at{" "}

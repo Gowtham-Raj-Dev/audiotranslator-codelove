@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, ArrowRight, FileAudio, FileVideo, Languages, RefreshCw, Sparkles, X, Zap } from "lucide-react";
+import { AlertTriangle, ArrowRight, Download, FileAudio, FileVideo, Languages, Loader2, RefreshCw, Sparkles, X, Zap } from "lucide-react";
 import { DropZone } from "@/components/DropZone";
 import { Player } from "@/components/Player";
 import { TranscriptView } from "@/components/TranscriptView";
@@ -10,11 +10,11 @@ import { Select, Segmented } from "@/components/Select";
 import { openKeyDialog, useGeminiKey } from "@/components/KeyDialog";
 import { toast } from "@/components/Toast";
 import { LANGUAGES, getLanguage, languageName } from "@/lib/engine/languages";
-import { decodeSpeech, isVideoFile, peaks as makePeaks, RATE } from "@/lib/engine/media";
+import { decodeSpeech, extractAudio, isVideoFile, peaks as makePeaks, RATE } from "@/lib/engine/media";
 import { geminiTranscribe } from "@/lib/engine/gemini";
 import { freeTranscribe } from "@/lib/engine/whisper";
 import { cleanCaptionText, indicToTamil } from "@/lib/engine/indic-text";
-import { bytes, clock } from "@/lib/engine/format";
+import { baseName, bytes, clock, download } from "@/lib/engine/format";
 import type { Engine, Segment } from "@/lib/engine/types";
 
 type Stage = "pick" | "ready" | "working" | "done";
@@ -39,6 +39,7 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
   const [peaks, setPeaks] = useState<number[] | null>(null);
   const [detected, setDetected] = useState("");
   const [time, setTime] = useState(0);
+  const [audioBusy, setAudioBusy] = useState(false);
   const media = useRef<HTMLMediaElement | null>(null);
   const abort = useRef<AbortController | null>(null);
   const top = useRef<HTMLDivElement>(null);
@@ -129,6 +130,19 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
     }
   };
 
+  /** The video's own sound as MP3 (the part that gets translated). */
+  const saveOriginalAudio = async () => {
+    if (!file) return;
+    setAudioBusy(true);
+    try {
+      download(await extractAudio(file, "mp3", 192), `${baseName(file.name)}-audio.mp3`);
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Couldn't take the audio out of this video");
+    } finally {
+      setAudioBusy(false);
+    }
+  };
+
   const seek = useCallback((t: number) => {
     const el = media.current;
     if (!el) return;
@@ -154,7 +168,7 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
           <DropZone
             onFile={pick}
             title={videoFirst ? "Drop a Tamil video" : "Drop Tamil audio or video"}
-            subtitle="Voice notes, songs, interviews, YouTube videos, any length. You get English text for every line, English subtitles, and an English voice."
+            subtitle={videoFirst ? "We take the sound out of your video and translate it: English text for every line, English subtitles and English audio." : "Voice notes, songs, interviews or videos (we take the sound out of a video). You get English text for every line, English subtitles and English audio."}
             formats="MP3 · WAV · M4A · OPUS · OGG · MP4 · MOV · MKV · WebM"
           />
         </div>
@@ -163,6 +177,11 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
       {stage === "ready" && file && (
         <div className="panel animate-pop p-4 sm:p-6">
           <FileRow file={file} duration={duration} onRemove={reset} />
+          {video ? (
+            <p className="mt-4 rounded-xl bg-[color:var(--accent-soft)] px-3 py-2 text-[12.5px] font-medium text-[color:var(--accent)]">
+              Video: only its sound is used. We take the audio out, translate it, and give you English text, subtitles and English audio.
+            </p>
+          ) : null}
           <div className="mt-6 grid items-end gap-3 md:grid-cols-[1fr_auto_1fr]">
             <div>
               <p className="label mb-2">From (spoken)</p>
@@ -274,7 +293,12 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
                   {srcLabel} → {target}
                 </span>
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-2">
+              {video ? (
+                <button className="btn btn-secondary mt-4 h-10 w-full text-[13px]" onClick={saveOriginalAudio} disabled={audioBusy}>
+                  {audioBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} Original audio from the video (MP3)
+                </button>
+              ) : null}
+              <div className="mt-2 grid grid-cols-2 gap-2">
                 <button className="btn btn-secondary h-10 text-[13px]" onClick={() => setStage("ready")}>
                   <RefreshCw className="h-4 w-4" /> Redo
                 </button>

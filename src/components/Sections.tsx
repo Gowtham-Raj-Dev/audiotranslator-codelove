@@ -19,7 +19,7 @@ export function HowItWorks() {
   const steps = [
     { icon: Upload, t: "Upload or record", d: "Drop a Tamil (or any) audio or video file, or record your voice right here." },
     { icon: Languages, t: "Translate", d: "Every line is translated into English (or 17 other languages), with the time it was said." },
-    { icon: MousePointerClick, t: "Fix, voice, download", d: "Check each line next to the original, make an English voice, download subtitles, MP3 or the dubbed video." },
+    { icon: MousePointerClick, t: "Fix, voice, download", d: "Check each line next to the original, make English audio, download subtitles or the MP3." },
   ];
   return (
     <section className="py-20 sm:py-24">
@@ -44,8 +44,8 @@ export function Features() {
   const items = [
     { icon: Columns2, t: "Side by side", d: "Original words on the left, English on the right, with the time of every line." },
     { icon: Sparkles, t: "Meaning, not word by word", d: "Natural English that keeps names, tone and jokes. Mixed Tamil-English speech is fine." },
-    { icon: Volume2, t: "English voice", d: "Nine natural male and female voices, made free on your device. MP3 or WAV." },
-    { icon: FileVideo, t: "Dub your video", d: "Download the same video with the English voice, original music kept softly underneath." },
+    { icon: Volume2, t: "English audio", d: "Nine natural male and female voices, made free on your device. MP3 or WAV." },
+    { icon: FileVideo, t: "Video to English audio", d: "The sound is taken out of your video and translated. The English audio stays in sync with the video." },
     { icon: Captions, t: "English subtitles", d: "SRT and VTT with the right timing for YouTube, CapCut and Premiere. Two-language subtitles too." },
     { icon: Pencil, t: "Edit in place", d: "Fix any line with a click. Your edits go into every download and the voice." },
     { icon: Download, t: "TXT, SRT, Word", d: "English only, original only, or both together: pick what goes into the file." },
@@ -191,7 +191,7 @@ export function TrustRow() {
     { icon: ShieldCheck, t: "No uploads to us" },
     { icon: Lock, t: "No sign-up" },
     { icon: Zap, t: "Free forever" },
-    { icon: Volume2, t: "English voice free" },
+    { icon: Volume2, t: "English audio free" },
   ];
   return (
     <div className="stagger mt-8 flex flex-wrap items-center justify-center gap-2 lg:justify-start">

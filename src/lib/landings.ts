@@ -25,7 +25,7 @@ export const LANDINGS: Landing[] = [
     title: "Tamil Audio to English Translation Free – Text & Voice",
     description: "Translate Tamil audio and video to English text free, line by line with times. Get English subtitles and an English voice too. Runs in your browser.",
     h1: "Tamil audio to English, line by line",
-    intro: "Upload Tamil speech, a song, a voice note or a video. See every Tamil line next to its English meaning, with the time it was said. Then download English subtitles or an English voice.",
+    intro: "Upload Tamil speech, a song, a voice note or a video. See every Tamil line next to its English meaning, with the time it was said. Then download English subtitles or English audio.",
     language: "tamil",
     sections: [
       {
@@ -51,8 +51,8 @@ export const LANDINGS: Landing[] = [
     faqs: [
       { q: "Is Tamil to English translation free?", a: "Yes. The Gemini engine uses your own free Google API key, so it costs nothing within Google's free daily limit. There is no sign-up and no watermark." },
       { q: "How accurate is it?", a: "With clear speech the English is usually natural and correct. Heavy background music, noise and slang lower accuracy; you can fix any line by clicking it before you download." },
-      { q: "Can I get the English as a voice?", a: "Yes. After translating, press “Make English voice”. Pick a male or female voice, and download it as MP3 or WAV. For a video, download the whole video with the English voice." },
-      { q: "Do you see my audio?", a: "No. Your file goes from your browser straight to Google (with your own key) for translation. The English voice is made on your own device. Nothing reaches our server." },
+      { q: "Can I get the English as audio?", a: "Yes. After translating, press “Make English audio”. Pick a male or female voice and download MP3 or WAV. For a video, the sound is taken out and the English audio stays in sync with it." },
+      { q: "Do you see my audio?", a: "No. Your file goes from your browser straight to Google (with your own key) for translation. The English audio is made on your own device. Nothing reaches our server." },
     ],
   },
   {
@@ -79,7 +79,7 @@ export const LANDINGS: Landing[] = [
     ],
     faqs: [
       { q: "Can it translate Hindi songs?", a: "Yes. Gemini follows sung lyrics well and gives the meaning in English line by line." },
-      { q: "Which English voices are there?", a: "Nine voices: US and UK, male and female. You can change the speed and choose whether lines follow the original timing." },
+      { q: "Which English voices are there?", a: "Nine voices: US and UK, male and female. You can change the speed and keep the audio in sync with the original timing." },
       { q: "Is there a length limit?", a: "No fixed limit. Long files are done in one-minute parts, three at a time." },
     ],
   },
@@ -99,7 +99,7 @@ export const LANDINGS: Landing[] = [
       },
       {
         h2: "Use it for videos",
-        p: ["Download an English SRT and upload it to YouTube, or make a full English voice and download your video with the English sound. The original background sound can stay underneath, quietly."],
+        p: ["Download an English SRT and upload it to YouTube, or make English audio that stays in sync with your video and download it as MP3."],
       },
     ],
     faqs: [
@@ -148,14 +148,14 @@ export const LANDINGS: Landing[] = [
         p: ["Kannada text appears in Kannada script and the English beside it. Fix any line with a click, then download English subtitles, text or an English voice."],
       },
       {
-        h2: "Dub a video in English",
-        p: ["Choose “Match original” timing so each English line starts when the Kannada line did, then download your video with the English voice."],
+        h2: "Kannada video to English audio",
+        p: ["The sound is taken out of your video and translated. With “In sync” timing each English line starts when the Kannada line did and fits the same time, so the English MP3 lines up with the video."],
       },
     ],
     faqs: [
       { q: "Does it work on phones?", a: "Yes. Translation with Gemini is fast on any phone. Making the English voice on a phone works but is slower than on a computer." },
       { q: "Which formats can I upload?", a: "MP3, WAV, M4A, OPUS, OGG, MP4, MOV, MKV, WebM and most others." },
-      { q: "Can I translate into Hindi instead?", a: "Yes. Pick Hindi (or another language) under “To”. The English voice is only for English." },
+      { q: "Can I translate into Hindi instead?", a: "Yes. Pick Hindi (or another language) under “To”. English audio is only for English." },
     ],
   },
   {
@@ -193,31 +193,32 @@ export const LANDINGS: Landing[] = [
   {
     slug: "tamil-video-to-english-voice",
     kind: "use",
-    menu: "Tamil video to English voice",
-    title: "Tamil Video to English Voice – Free AI Dubbing Online",
-    description: "Dub a Tamil video into English free: translate every line, make a natural English voice, and download the video with English sound. In your browser.",
-    h1: "Dub a Tamil video into English",
-    intro: "Translate a Tamil video line by line, turn the English into a natural voice, and download the same video with English sound, with the original music kept quietly underneath.",
+    menu: "Tamil video to English audio",
+    title: "Tamil Video to English Audio – Translate Video Sound Free",
+    description: "Take the sound out of a Tamil video and translate it into English text and English audio, in sync with the video. Free MP3, in your browser.",
+    h1: "Tamil video to English audio",
+    intro: "Drop a Tamil video. We take its sound out, translate every line into English, and speak it in a natural English voice that stays in time with the video. Download the English audio as MP3.",
     language: "tamil",
     video: true,
     sections: [
       {
-        h2: "How the free dubbing works",
+        h2: "How it works",
         p: [
-          "1. Gemini translates every Tamil line into English and keeps its time. 2. You check and fix the English. 3. Kokoro, an open voice model, speaks each line in your browser in the voice you pick. 4. With “Match original” timing each English line starts when the Tamil line did, and the page builds your new video with FFmpeg, also in your browser.",
-          "The picture is copied untouched, so the video quality stays exactly the same.",
+          "1. The page takes the audio out of your video (the picture is not uploaded or changed). 2. Gemini translates every Tamil line into English and keeps its time. 3. You check and fix the English. 4. Kokoro, an open voice model, speaks each line in your browser. 5. Download the English audio as MP3 or WAV, plus the original audio and English subtitles if you want them.",
         ],
       },
       {
-        h2: "Honest limits",
+        h2: "Stays in sync with the video",
         p: [
-          "The English voice is a different voice from the speaker's, and there is no lip-sync. English lines are often longer than Tamil ones; if a line runs long, the next one waits, so very fast speech can drift. Shorten long English lines in the editor, or raise the speed to 1.1×, for a tighter dub.",
+          "With “In sync” timing every English line starts at the second the Tamil line started and has to finish in the same time. English is often longer than Tamil, so a line that would run over is spoken again a little faster (up to about 1.5×), and the silence the voice model adds around each line is cut. So the English audio lines up with the video from start to end: drop it on the video in CapCut, VN or Premiere and it fits.",
+          "If you want, the page can also put the English audio back on the video for you, keeping the original music quietly underneath. The voice then speaks exactly when the person speaks. Their lip movements are not changed: that needs a lip-sync AI model that is far too heavy for a free browser tool.",
         ],
       },
     ],
     faqs: [
-      { q: "Is the dubbing really free?", a: "Yes. Translation uses your own free Google key and the voice is made on your device, so there's nothing to pay." },
-      { q: "Can I keep the background music?", a: "Yes. Leave “Keep the original sound quietly” on: the original sound plays softly under the English voice." },
+      { q: "Is the video uploaded?", a: "No. Only the sound is sent to Google for translation, with your own key. The English audio is made on your device." },
+      { q: "Will the English audio match my video?", a: "Yes, with “In sync” timing each English line sits where the Tamil line was. The track is as long as the video, so it lines up when you add it in your editor." },
+      { q: "Some lines sound fast. Why?", a: "Those English lines were longer than the Tamil ones, so they were sped up to stay in sync. Click the line, say it in fewer words, and press Update for a calmer voice." },
       { q: "Can it copy the speaker's own voice?", a: "No. Voice cloning isn't free or reliable in a browser, so you choose from nine natural English voices." },
     ],
   },

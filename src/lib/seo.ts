@@ -61,7 +61,7 @@ export function toolJsonLd({ name, description, path }: { name: string; descript
         browserRequirements: "Requires JavaScript and a modern web browser.",
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        featureList: ["Tamil audio to English", "Video translation", "English subtitles (SRT, VTT)", "English text-to-speech voice", "Video dubbing in English", "Timestamps for every line", "20 source languages"],
+        featureList: ["Tamil audio to English", "Video translation", "English subtitles (SRT, VTT)", "English audio (text to speech)", "Video to English audio in sync", "Timestamps for every line", "20 source languages"],
         inLanguage: "en",
         isPartOf: { "@id": WEBSITE_ID },
         publisher: { "@id": ORG_ID },

@@ -10,11 +10,11 @@ export default function Page() {
     <SimplePage eyebrow="About" title="About Audio Translator" intro="A free, private way to understand and share speech in English, made Tamil-first.">
       <h2>Why we built it</h2>
       <p>
-        Free translators work on typed text. Speech is harder: you first need to know what was said, then what it means, then you still want subtitles or a voice to share it. Paid dubbing tools do this for a monthly fee. We wanted one free page: drop a Tamil video, check every line in English, and download subtitles, an English voice or the dubbed video.
+        Free translators work on typed text. Speech is harder: you first need to know what was said, then what it means, then you still want subtitles or a voice to share it. Paid tools do this for a monthly fee. We wanted one free page: drop a Tamil video, check every line in English, and download subtitles or English audio that stays in sync with it.
       </p>
       <h2>How it works</h2>
       <p>
-        The <strong>Gemini engine</strong> sends the sound straight from your browser to Google&apos;s Gemini API with your own free key, and gets back each line with its time, the original words and the English. The <strong>Free engine</strong> runs OpenAI&apos;s open Whisper model on your device and translates into English directly. The <strong>English voice</strong> is Kokoro, an open text-to-speech model that also runs on your device, and the dubbed video is put together with FFmpeg in your browser. We never receive your files.
+        The <strong>Gemini engine</strong> sends the sound straight from your browser to Google&apos;s Gemini API with your own free key, and gets back each line with its time, the original words and the English. The <strong>Free engine</strong> runs OpenAI&apos;s open Whisper model on your device and translates into English directly. For a video, FFmpeg takes the sound out right in your browser. The <strong>English audio</strong> is made by Kokoro, an open text-to-speech model that also runs on your device, with every line fitted into the time the original line took so it stays in sync. We never receive your files.
       </p>
       <h2>Who makes it</h2>
       <p>

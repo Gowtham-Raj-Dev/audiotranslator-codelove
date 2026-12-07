@@ -2,11 +2,19 @@
 /**
  * English voice: Kokoro-82M (Apache-2.0) running in the visitor's browser through kokoro-js.
  * The model (~90 MB, q8) downloads once and is cached; nothing is sent anywhere.
+ *
+ * In sync mode every line gets a time slot (how long the speaker took, plus a little of the pause after it).
+ * A line that comes out longer is spoken again faster, so the English starts and ends with the speaker.
  */
 import { KokoroTTS } from "kokoro-js";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-type Req = { type: "speak"; lines: string[]; voice: string; speed: number } | { type: "abort" };
+type Slot = { target: number; limit: number };
+type Req = { type: "speak"; lines: string[]; voice: string; speed: number; slots?: Slot[] | null } | { type: "abort" };
+
+/** Fastest a line may be spoken to fit; beyond this English stops sounding natural. */
+const FIT_MAX = 1.55;
+const HARD_MAX = 1.8;
 
 let tts: KokoroTTS | null = null;
 let aborted = false;
@@ -33,6 +41,24 @@ async function load() {
   return tts;
 }
 
+/** Cuts the silence the model leaves before and after a line, keeping a short natural edge. */
+function trim(a: Float32Array, rate: number): Float32Array {
+  const th = 0.012;
+  let s = 0;
+  let e = a.length - 1;
+  while (s < a.length && Math.abs(a[s]) < th) s++;
+  while (e > s && Math.abs(a[e]) < th) e--;
+  if (s >= e) return new Float32Array(0);
+  const pad = Math.round(rate * 0.03);
+  return a.slice(Math.max(0, s - pad), Math.min(a.length, e + pad));
+}
+
+async function say(model: KokoroTTS, text: string, voice: string, speed: number) {
+  const out: any = await model.generate(text, { voice: voice as any, speed });
+  const rate: number = out.sampling_rate ?? 24000;
+  return { audio: trim(out.audio as Float32Array, rate), rate };
+}
+
 self.addEventListener("message", async (ev: MessageEvent<Req>) => {
   const m = ev.data;
   if (m.type === "abort") {
@@ -47,12 +73,25 @@ self.addEventListener("message", async (ev: MessageEvent<Req>) => {
       if (aborted) break;
       const text = m.lines[i].trim();
       if (!text) {
-        self.postMessage({ type: "line", i, audio: new Float32Array(0), rate: 24000 });
+        self.postMessage({ type: "line", i, audio: new Float32Array(0), rate: 24000, speed: m.speed });
         continue;
       }
-      const out: any = await model.generate(text, { voice: m.voice as any, speed: m.speed });
-      const audio: Float32Array = out.audio;
-      self.postMessage({ type: "line", i, audio, rate: out.sampling_rate ?? 24000 }, [audio.buffer]);
+      let speed = m.speed;
+      let { audio, rate } = await say(model, text, m.voice, speed);
+      const slot = m.slots?.[i];
+      if (slot && slot.target > 0.3) {
+        // two tries: first to the comfortable length, then (only if it still runs into the next line) to the hard limit
+        for (const [goal, cap] of [
+          [slot.target, Math.max(FIT_MAX, m.speed)],
+          [slot.limit, Math.max(HARD_MAX, m.speed)],
+        ] as const) {
+          const len = audio.length / rate;
+          if (aborted || len <= goal || speed >= cap) continue;
+          speed = Math.min(cap, speed * (len / goal) * 1.04);
+          ({ audio, rate } = await say(model, text, m.voice, speed));
+        }
+      }
+      self.postMessage({ type: "line", i, audio, rate, speed }, [audio.buffer]);
     }
     self.postMessage({ type: "done", aborted });
   } catch (err: any) {

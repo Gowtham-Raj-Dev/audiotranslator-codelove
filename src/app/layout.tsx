@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     "tamil to english voice",
     "hindi audio to english",
     "translate voice note to english",
-    "ai dubbing free",
+    "tamil video to english audio",
     "speech translator online",
     "codelove",
   ],

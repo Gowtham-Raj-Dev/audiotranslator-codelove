@@ -14,8 +14,8 @@ export const HOME_FAQS: Faq[] = [
     a: "Tamil, Hindi, Telugu, Malayalam, Kannada, Marathi, Bengali, Urdu, Arabic, Spanish, French, German, Portuguese, Russian, Japanese, Korean, Chinese, Indonesian, English, or Auto detect. You can translate into English and 17 other languages; the voice is for English.",
   },
   {
-    q: "Can I make an English voice from Tamil audio?",
-    a: "Yes. After the translation, press “Make English voice”, pick one of nine natural voices and download MP3 or WAV. For videos you can download the whole video with the English voice.",
+    q: "Can I get English audio from Tamil audio or video?",
+    a: "Yes. After the translation, press “Make English audio”, pick one of nine natural voices and download MP3 or WAV. For a video, its sound is taken out and translated, and the English audio stays in sync with the video.",
   },
   {
     q: "How do I get English subtitles for a Tamil video?",
@@ -23,7 +23,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "Is my audio uploaded to your server?",
-    a: "No. We have no upload server. For translation, the sound goes straight from your browser to Google using your own key. The English voice and the dubbed video are made on your device.",
+    a: "No. We have no upload server. For translation, the sound goes straight from your browser to Google using your own key. The English audio is made on your device.",
   },
   {
     q: "Why do I need a Gemini key?",

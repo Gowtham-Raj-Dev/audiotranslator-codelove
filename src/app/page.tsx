@@ -25,7 +25,7 @@ export default function Home() {
             Translate Tamil audio &amp; video <span className="accent-text">into English</span>
           </>
         }
-        intro="Upload a voice note, speech, song or video. Read every line in English next to the original, with its time. Then download English subtitles, an English voice, or the whole video in English."
+        intro="Upload a voice note, speech, song or video. Read every line in English next to the original, with its time. Then download English subtitles or English audio that stays in sync with the original."
       >
         <Translator />
       </ToolPage>
@@ -41,7 +41,7 @@ export default function Home() {
             {
               h2: "What does an audio translator do?",
               p: [
-                "An audio translator listens to speech in one language and gives you its meaning in another. Audio Translator by CodeLove does it line by line: you see the original words, the English, and the second each line was said, so you can check it, make subtitles, or dub a video.",
+                "An audio translator listens to speech in one language and gives you its meaning in another. Audio Translator by CodeLove does it line by line: you see the original words, the English, and the second each line was said, so you can check it, make subtitles, or get English audio.",
                 "It is made for Tamil first, because Tamil speech mixed with English is where most free tools fail, and it works just as well for Hindi, Telugu, Malayalam, Kannada and 15 more languages.",
               ],
             },
@@ -52,9 +52,9 @@ export default function Home() {
               ],
             },
             {
-              h2: "A free English voice, made on your device",
+              h2: "Free English audio, made on your device",
               p: [
-                "The English voice comes from Kokoro, a small open voice model that runs inside your browser. The first time, the page downloads it (about 90 MB) and keeps it for next time. Nothing is sent anywhere, and there is no limit on how much you make.",
+                "The English audio comes from Kokoro, a small open voice model that runs inside your browser. In sync mode each English line starts when the original line did and is fitted into the same time. The first time, the page downloads it (about 90 MB) and keeps it for next time. Nothing is sent anywhere, and there is no limit on how much you make.",
               ],
             },
           ]}
