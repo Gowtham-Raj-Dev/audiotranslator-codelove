@@ -4,16 +4,16 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Captions, Music2 } from "lucide-react";
 
 /**
- * A small looping chat: the Tamil speaker's line pops in on the left, the translator "types",
- * then the English reply pops in on the right and is "spoken".
+ * A small looping chat: a line in some language pops in on the left, the translator "types",
+ * then the English reply pops in on the right and is "spoken". Each line is a different language.
  */
 const LINES = [
-  { t: "00:00", from: "வணக்கம் எல்லாருக்கும்!", to: "Hello everyone!" },
-  { t: "00:03", from: "இன்னைக்கு ஒரு சின்ன tip சொல்றேன்.", to: "Today I'll share a small tip." },
-  { t: "00:07", from: "இது ரொம்ப easy-ஆ இருக்கும்.", to: "It's going to be really easy." },
-  { t: "00:10", from: "கடைசி வரைக்கும் பாருங்க.", to: "Watch till the end." },
+  { t: "00:00", lang: "Hindi", mark: "हि", from: "नमस्ते दोस्तों, कैसे हो?", to: "Hi friends, how are you?" },
+  { t: "00:03", lang: "Spanish", mark: "Es", from: "Hoy les comparto un truco.", to: "Today I'm sharing a trick with you." },
+  { t: "00:07", lang: "Tamil", mark: "த", from: "இது ரொம்ப easy-ஆ இருக்கும்.", to: "It's going to be really easy." },
+  { t: "00:10", lang: "Japanese", mark: "日", from: "最後まで見てね。", to: "Watch till the end." },
 ];
-/** steps per line: 0 Tamil appears · 1 typing · 2–3 English shown and spoken */
+/** steps per line: 0 original line appears · 1 typing · 2–3 English shown and spoken */
 const PER = 4;
 const TOTAL = LINES.length * PER + 2;
 
@@ -66,7 +66,7 @@ export function HeroDemo() {
             ))}
           </div>
           <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-[color:var(--accent-soft)] px-3 py-1.5 text-[12px] font-bold text-[color:var(--accent-hover)] sm:inline-flex">
-            தமிழ் <ArrowRight className="h-3 w-3" /> EN
+            <span key={`${cycle}-${current}`} className="animate-bubble inline-block">{done ? "Any language" : LINES[current].lang}</span> <ArrowRight className="h-3 w-3" /> EN
           </span>
         </div>
 
@@ -81,9 +81,11 @@ export function HeroDemo() {
             return (
               <div key={`${cycle}-${k}`} className="flex flex-col gap-2.5">
                 <div className="animate-bubble flex items-end gap-2">
-                  <span className="avatar bg-[color:var(--bubble)] text-[color:var(--muted)]">த</span>
+                  <span className="avatar bg-[color:var(--bubble)] text-[color:var(--muted)]" title={l.lang}>{l.mark}</span>
                   <p className="bubble bubble-in">
-                    <span className="mb-0.5 block font-mono text-[10.5px] font-semibold text-[color:var(--subtle)]">{l.t}</span>
+                    <span className="mb-0.5 block font-mono text-[10.5px] font-semibold text-[color:var(--subtle)]">
+                      {l.t} · {l.lang}
+                    </span>
                     {l.from}
                   </p>
                 </div>

@@ -19,7 +19,7 @@ const TINTS = ["#ecfbf1", "#eefaf6", "#f3fbea"];
 
 export function HowItWorks() {
   const steps = [
-    { icon: Upload, t: "Upload or record", d: "Drop a Tamil (or any) audio or video file, or record your voice right here." },
+    { icon: Upload, t: "Upload or record", d: "Drop an audio or video file in any of 20 languages, or record your voice right here." },
     { icon: Languages, t: "Translate", d: "Every line is translated into English (or 17 other languages), with the time it was said." },
     { icon: MousePointerClick, t: "Fix, voice, download", d: "Check each line next to the original, make English audio, download subtitles or the MP3." },
   ];
@@ -109,7 +109,7 @@ function SyncArt() {
 export function Features() {
   const items = [
     { icon: Columns2, t: "Side by side", d: "Original words on the left, English on the right, with the time of every line." },
-    { icon: Sparkles, t: "Meaning, not word by word", d: "Natural English that keeps names, tone and jokes. Mixed Tamil-English speech is fine." },
+    { icon: Sparkles, t: "Meaning, not word by word", d: "Natural English that keeps names, tone and jokes. Speech mixed with English words is fine." },
     { icon: Volume2, t: "English audio", d: "Nine natural male and female voices, made free on your device. MP3 or WAV." },
     { icon: FileVideo, t: "Video to English audio", d: "The sound is taken out of your video and translated. The English audio stays in sync with the video." },
     { icon: Captions, t: "English subtitles", d: "SRT and VTT with the right timing for YouTube, CapCut and Premiere. Two-language subtitles too." },
@@ -120,7 +120,7 @@ export function Features() {
   const [side, meaning, audio, video, ...rest] = items;
   return (
     <section className="py-20 sm:py-24">
-      <SectionHead eyebrow="Features" title="From Tamil speech to English, ready to share" sub="Built for creators, families, students and anyone with a recording in a language they need in English." />
+      <SectionHead eyebrow="Features" title="From any speech to English, ready to share" sub="Built for creators, families, students and anyone with a recording in a language they need in English." />
       <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {/* the highlight: English audio that stays in time with the original */}
         <Reveal className="md:col-span-2 lg:row-span-2">
@@ -218,7 +218,7 @@ export function Features() {
 export function EngineCompare() {
   return (
     <section className="py-20 sm:py-24" id="engines">
-      <SectionHead eyebrow="Two engines" title="Free on your device, or best with Gemini" sub="Both are free for you. Gemini is the one to use for Tamil." />
+      <SectionHead eyebrow="Two engines" title="Free on your device, or best with Gemini" sub="Both are free for you. Gemini gives the most accurate translation." />
       <div className="relative mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-2 md:gap-6">
         <Reveal>
           <div className="h-full rounded-[32px] border-2 border-[color:var(--border)] bg-white p-6 transition-colors hover:border-[color:var(--border-strong)] sm:p-8">
@@ -230,7 +230,7 @@ export function EngineCompare() {
             </div>
             <h3 className="mt-5 text-[25px] font-extrabold">Runs in your browser</h3>
             <ul className="mt-5 space-y-3 text-[14.5px] text-[color:var(--muted)]">
-              {["No key, no account, nothing uploaded", "Translates straight into English only", "Rough for Tamil, better for Hindi and European languages", "No original-language column", "Model downloads once (240–560 MB), then works offline"].map((x) => (
+              {["No key, no account, nothing uploaded", "Translates straight into English only", "Good for clear speech, rough for less common languages", "No original-language column", "Model downloads once (240–560 MB), then works offline"].map((x) => (
                 <li key={x} className="flex gap-3">
                   <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[color:var(--card-alt)] text-[color:var(--subtle)]">
                     <Check className="h-3 w-3" strokeWidth={3} />
@@ -256,7 +256,7 @@ export function EngineCompare() {
             </div>
             <h3 className="mt-5 text-[25px] font-extrabold">Best translation</h3>
             <ul className="mt-5 space-y-3 text-[14.5px] text-[color:var(--muted)]">
-              {["Natural English from Tamil and mixed speech", "Original text and translation side by side", "English plus 17 other target languages", "Uses your own free Google key (we never pay, you never pay)", "Audio goes from your browser straight to Google"].map((x) => (
+              {["Natural English from any language, even mixed speech", "Original text and translation side by side", "English plus 17 other target languages", "Uses your own free Google key (we never pay, you never pay)", "Audio goes from your browser straight to Google"].map((x) => (
                 <li key={x} className="flex gap-3">
                   <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[color:var(--accent)] text-white">
                     <Check className="h-3 w-3" strokeWidth={3} />
@@ -283,9 +283,9 @@ export function EngineCompare() {
 const SIZES = ["px-6 py-3.5 text-[18px]", "px-4 py-2.5 text-[14.5px]", "px-5 py-3 text-[16px]", "px-3.5 py-2 text-[13.5px]"];
 
 export function LanguagesStrip() {
-  const list = LANGUAGES.filter((l) => l.id !== "auto");
+  const list = LANGUAGES.filter((l) => l.id !== "auto" && l.id !== "tanglish");
   return (
-    <section className="relative py-16 sm:py-20">
+    <section id="languages" className="relative scroll-mt-24 py-16 sm:py-20">
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="blob blob-b animate-drift left-1/2 top-1/2 h-[520px] w-[820px] -translate-x-1/2 -translate-y-1/2" />
       </div>
@@ -296,24 +296,19 @@ export function LanguagesStrip() {
           </p>
         </Reveal>
         <Reveal className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-          {list.map((l, i) => {
-            const hero = l.id === "tamil";
-            return (
-              <span
-                key={l.id}
-                className={`inline-flex items-center gap-2 rounded-full font-semibold transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-2deg] ${hero ? "px-7 py-4 text-[20px]" : SIZES[i % SIZES.length]} ${
-                  hero
-                    ? "bg-[color:var(--accent)] text-white shadow-[var(--shadow-glow)]"
-                    : i % 3 === 0
-                      ? "bg-[color:var(--accent-soft)] text-[color:var(--fg)]"
-                      : "border border-[color:var(--border)] bg-white text-[color:var(--fg)] shadow-[var(--shadow-sm)]"
-                }`}
-              >
-                <span className="font-bold">{l.native}</span>
-                {l.native !== l.label ? <span className={`text-[0.82em] font-medium ${hero ? "text-white/80" : "text-[color:var(--subtle)]"}`}>{l.label}</span> : null}
-              </span>
-            );
-          })}
+          {list.map((l, i) => (
+            <span
+              key={l.id}
+              className={`inline-flex items-center gap-2 rounded-full font-semibold transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-2deg] ${SIZES[i % SIZES.length]} ${
+                i % 3 === 0
+                  ? "bg-[color:var(--accent-soft)] text-[color:var(--fg)]"
+                  : "border border-[color:var(--border)] bg-white text-[color:var(--fg)] shadow-[var(--shadow-sm)]"
+              }`}
+            >
+              <span className="font-bold">{l.native}</span>
+              {l.native !== l.label ? <span className="text-[0.82em] font-medium text-[color:var(--subtle)]">{l.label}</span> : null}
+            </span>
+          ))}
         </Reveal>
         <Reveal className="mt-10 flex flex-wrap justify-center gap-2">
           {LANDINGS.filter((l) => l.kind === "language").map((l) => (
@@ -362,24 +357,24 @@ export function SisterCta() {
             </p>
             <h2 className="mt-4 text-[26px] font-extrabold leading-tight sm:text-[34px]">Need the words in the same language?</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-[color:var(--muted)]">
-              {SISTER.name} writes down Tamil, Tanglish, English and Hindi speech exactly as spoken, with the time of every line. Video to text and MP3 extraction too.
+              {SISTER.name} writes speech down in its own language, exactly as spoken, with the time of every line. Video to text and MP3 extraction too.
             </p>
             <a href={SISTER.url} target="_blank" rel="noopener" className="btn mt-6 h-12 bg-[#2563eb] px-6 text-[15px] text-white shadow-[0_16px_32px_-14px_#2563eb] hover:bg-[#1d4ed8]">
               Open {SISTER.name} <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
-          {/* the same line, kept in Tamil */}
+          {/* the same line, kept in its own language */}
           <div aria-hidden className="hidden w-[300px] flex-col gap-2.5 rounded-[28px] border border-[color:var(--border)] bg-white p-4 shadow-[var(--shadow-md)] md:flex">
             <div className="flex items-end gap-2">
-              <span className="avatar bg-[color:var(--bubble)] text-[color:var(--muted)]">த</span>
-              <span className="bubble bubble-in !text-[13px]">வணக்கம் எல்லாருக்கும்!</span>
+              <span className="avatar bg-[color:var(--bubble)] text-[color:var(--muted)]">Es</span>
+              <span className="bubble bubble-in !text-[13px]">¡Hola a todos!</span>
             </div>
             <div className="flex items-end justify-end gap-2">
               <span className="bubble !rounded-br-[8px] bg-[#2563eb] !text-[13px] text-white">
                 <span className="mb-0.5 block font-mono text-[10px] text-white/75">00:00</span>
-                வணக்கம் எல்லாருக்கும்!
+                ¡Hola a todos!
               </span>
-              <span className="avatar bg-[#2563eb] text-white">த</span>
+              <span className="avatar bg-[#2563eb] text-white">Es</span>
             </div>
           </div>
         </div>

@@ -23,7 +23,7 @@ export function Footer() {
               <Logo />
             </a>
             <p className="mt-4 text-sm leading-relaxed text-[color:var(--muted)]">
-              Translate Tamil and other audio or video into English text, subtitles and an English voice. Free, private, and it runs in your browser.
+              Translate audio or video in any of 20 languages into English text, subtitles and an English voice. Free, private, and it runs in your browser.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <span className="chip chip-soft">

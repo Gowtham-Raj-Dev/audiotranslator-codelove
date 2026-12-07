@@ -95,6 +95,7 @@ export function Header() {
                   <li key={l.href}>
                     <a
                       href={l.href}
+                      onClick={() => setOpen(false)}
                       className={`flex items-center justify-between rounded-full border px-5 py-3.5 text-[15px] font-bold transition-colors ${
                         active(l.href) ? "border-transparent bg-[color:var(--accent)] text-white shadow-[var(--shadow-glow)]" : "border-[color:var(--border)] hover:bg-[color:var(--accent-soft)]"
                       }`}
@@ -118,7 +119,7 @@ export function Header() {
               </ul>
               <a href={SISTER.url} target="_blank" rel="noopener" className="mt-5 flex items-center justify-between gap-3 rounded-[28px] border border-[color:var(--border)] p-4 pl-5 text-[13.5px] transition-colors hover:border-[#2563eb]/40">
                 <span>
-                  <span className="block font-bold">Need Tamil text, not English?</span>
+                  <span className="block font-bold">Need text in the same language?</span>
                   <span className="text-[color:var(--muted)]">Try {SISTER.name}</span>
                 </span>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#eff4ff] text-[#2563eb]">

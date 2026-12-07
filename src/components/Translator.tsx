@@ -23,7 +23,7 @@ export const TARGETS = ["English", "Hindi", "Tamil", "Telugu", "Malayalam", "Kan
 
 const SOURCES = LANGUAGES.filter((l) => l.id !== "tanglish");
 
-export function Translator({ defaultSource = "tamil", defaultTarget = "English", videoFirst = false }: { defaultSource?: string; defaultTarget?: string; videoFirst?: boolean }) {
+export function Translator({ defaultSource = "auto", defaultTarget = "English", videoFirst = false }: { defaultSource?: string; defaultTarget?: string; videoFirst?: boolean }) {
   const key = useGeminiKey();
   const [stage, setStage] = useState<Stage>("pick");
   const [file, setFile] = useState<File | null>(null);
@@ -167,7 +167,7 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
         <div className="panel animate-fade-up p-2.5 sm:p-3">
           <DropZone
             onFile={pick}
-            title={videoFirst ? "Drop a Tamil video" : "Drop Tamil audio or video"}
+            title={videoFirst ? `Drop a${source === "auto" ? "" : ` ${getLanguage(source).label}`} video` : source === "auto" ? "Drop audio or video in any language" : `Drop ${getLanguage(source).label} audio or video`}
             subtitle={videoFirst ? "We take the sound out of your video and translate it: English text for every line, English subtitles and English audio." : "Voice notes, songs, interviews or videos (we take the sound out of a video). You get English text for every line, English subtitles and English audio."}
             formats="MP3 · WAV · M4A · OPUS · OGG · MP4 · MOV · MKV · WebM"
           />
@@ -215,7 +215,7 @@ export function Translator({ defaultSource = "tamil", defaultTarget = "English",
                 ? key
                   ? "Shows the original and the translation side by side. Natural, meaning-first English. Uses your own free key."
                   : "Needs your free Google key (1 minute to get)."
-                : "Rough English only, no original text. Runs in your browser; first time downloads a 250 MB model. Use Gemini for Tamil."}
+                : "Rough English only, no original text. Runs in your browser; first time downloads a 250 MB model. Use Gemini for the best results."}
             </p>
           </div>
 

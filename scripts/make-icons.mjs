@@ -16,14 +16,14 @@ const BRAND = {
   accent: "#16A34A",
   soft: "#ECFDF3",
   name: ["Audio ", "Translator", ""],
-  title: "Tamil audio & video",
+  title: "Any audio & video",
   title2: "into English text & voice",
-  sub: "Line by line with times · English subtitles · English voice · Free",
+  sub: "20 languages · Line by line with times · Subtitles · English voice · Free",
   domain: "audiotranslator.codelove.in",
   lines: [
-    ["00:00", "வணக்கம் எல்லாருக்கும்!", "Hello everyone!"],
-    ["00:03", "இன்னைக்கு ஒரு சின்ன tip சொல்றேன்.", "Today I'll share a small tip."],
-    ["00:07", "கடைசி வரைக்கும் பாருங்க.", "Watch till the end."],
+    ["00:00", "नमस्ते दोस्तों, कैसे हो?", "Hi friends, how are you?"],
+    ["00:03", "Hoy les comparto un truco.", "Today I'm sharing a trick with you."],
+    ["00:07", "இது ரொம்ப easy-ஆ இருக்கும்.", "It's going to be really easy."],
   ],
 };
 

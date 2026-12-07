@@ -4,7 +4,7 @@ import { HeroDemo } from "@/components/HeroDemo";
 import { TrustRow } from "@/components/Sections";
 
 /** Top of every tool page: a centred headline with the language pair, a little chat preview, and the tool right under it. */
-export function ToolPage({ eyebrow, h1, intro, children, demo = true, from = "தமிழ்" }: { eyebrow: string; h1: ReactNode; intro: string; children: ReactNode; demo?: boolean; from?: string }) {
+export function ToolPage({ eyebrow, h1, intro, children, demo = true, from = "Any language" }: { eyebrow: string; h1: ReactNode; intro: string; children: ReactNode; demo?: boolean; from?: string }) {
   return (
     <section className="relative">
       {/* soft green blobs on the white page */}

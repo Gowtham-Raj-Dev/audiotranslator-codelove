@@ -1,11 +1,11 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE.name}: Free Tamil to English Audio Translator`,
+    name: `${SITE.name}: Free Audio Translator to English`,
     short_name: SITE.shortName,
     description: SITE.description,
     start_url: "/",

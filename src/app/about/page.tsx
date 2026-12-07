@@ -3,14 +3,14 @@ import { SimplePage } from "@/components/SimplePage";
 import { pageMeta } from "@/lib/seo";
 import { SISTER } from "@/lib/site";
 
-export const metadata: Metadata = pageMeta({ title: "About Audio Translator", description: "Audio Translator is a free tool by CodeLove that translates Tamil and other speech into English text, English subtitles and an English voice, in your browser.", path: "/about/" });
+export const metadata: Metadata = pageMeta({ title: "About Audio Translator", description: "Audio Translator is a free tool by CodeLove that translates speech in 20 languages into English text, English subtitles and an English voice, in your browser.", path: "/about/" });
 
 export default function Page() {
   return (
-    <SimplePage eyebrow="About" title="About Audio Translator" intro="A free, private way to understand and share speech in English, made Tamil-first.">
+    <SimplePage eyebrow="About" title="About Audio Translator" intro="A free, private way to understand and share speech in English, in any of 20 languages.">
       <h2>Why we built it</h2>
       <p>
-        Free translators work on typed text. Speech is harder: you first need to know what was said, then what it means, then you still want subtitles or a voice to share it. Paid tools do this for a monthly fee. We wanted one free page: drop a Tamil video, check every line in English, and download subtitles or English audio that stays in sync with it.
+        Free translators work on typed text. Speech is harder: you first need to know what was said, then what it means, then you still want subtitles or a voice to share it. Paid tools do this for a monthly fee. We wanted one free page: drop a video in any language, check every line in English, and download subtitles or English audio that stays in sync with it.
       </p>
       <h2>How it works</h2>
       <p>

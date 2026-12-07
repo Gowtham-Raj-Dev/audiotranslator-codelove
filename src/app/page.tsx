@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 import { HOME_FAQS } from "@/lib/home";
 
 export const metadata: Metadata = pageMeta({
-  title: "Audio Translator Free: Tamil Audio & Video to English",
+  title: "Audio Translator Free: Translate Any Audio & Video to English",
   description: SITE.description,
   path: "/",
   absoluteTitle: true,
@@ -19,15 +19,15 @@ export default function Home() {
     <>
       <JsonLd data={toolJsonLd({ name: "Audio Translator", description: SITE.description, path: "/" })} />
       <ToolPage
-        eyebrow="Free · Tamil to English · Text, subtitles & voice"
+        eyebrow="Free · 20 languages · Text, subtitles & voice"
         h1={
           <>
-            Translate Tamil audio &amp; video <span className="accent-text">into English</span>
+            Translate any audio &amp; video <span className="accent-text">into English</span>
           </>
         }
         intro="Upload a voice note, speech, song or video. Read every line in English next to the original, with its time. Then download English subtitles or English audio that stays in sync with the original."
       >
-        <Translator />
+        <Translator defaultSource="auto" />
       </ToolPage>
       <div className="wrap">
         <HowItWorks />
@@ -42,13 +42,13 @@ export default function Home() {
               h2: "What does an audio translator do?",
               p: [
                 "An audio translator listens to speech in one language and gives you its meaning in another. Audio Translator by CodeLove does it line by line: you see the original words, the English, and the second each line was said, so you can check it, make subtitles, or get English audio.",
-                "It is made for Tamil first, because Tamil speech mixed with English is where most free tools fail, and it works just as well for Hindi, Telugu, Malayalam, Kannada and 15 more languages.",
+                "It works with 20 languages: Hindi, Spanish, Arabic, French, Tamil, Telugu, Japanese, Korean, Chinese and more, or let it detect the language for you. Speech that mixes a language with English words, which trips up most free tools, is fine too.",
               ],
             },
             {
               h2: "Translate vs transcribe",
               p: [
-                "Translating changes the language: Tamil speech becomes English text or an English voice. Transcribing keeps the language: Tamil speech becomes Tamil text or Tanglish. This site translates. To write speech down in its own language, use our sister site Audio to Text.",
+                "Translating changes the language: Hindi or Spanish speech becomes English text or an English voice. Transcribing keeps the language: Hindi speech becomes Hindi text. This site translates. To write speech down in its own language, use our sister site Audio to Text.",
               ],
             },
             {

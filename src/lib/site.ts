@@ -4,10 +4,10 @@ export const SITE = {
   name: "Audio Translator",
   shortName: "AudioTranslator",
   domain: "audiotranslator.codelove.in",
-  tagline: "Tamil audio to English text and English voice",
+  tagline: "Any audio or video to English text and English voice",
   // ≤160 chars so Google shows it whole
   description:
-    "Free audio translator: turn Tamil, Hindi, Telugu or Malayalam speech into English text, English subtitles and an English voice. Video too. No sign-up.",
+    "Free audio translator: turn speech in Hindi, Spanish, Arabic, Tamil and 16 more languages into English text, subtitles and English audio. Video too. No sign-up.",
   url: IS_PROD ? "https://audiotranslator.codelove.in" : "http://localhost:3000",
   creator: "Gowtham",
   creatorUrl: "https://gowtham.codelove.in",
@@ -20,7 +20,7 @@ export const OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Audio Translator by CodeLove: Tamil audio to English text, subtitles and English voice, free in the browser",
+  alt: "Audio Translator by CodeLove: any audio or video to English text, subtitles and English voice, free in the browser",
 } as const;
 
 /** Google Analytics 4 measurement ID for this site (create a property, paste it here; empty = off). */
@@ -31,7 +31,7 @@ export const SISTER = { name: "Audio to Text", url: "https://audiototext.codelov
 
 export const NAV_LINKS = [
   { label: "Translate Audio", href: "/" },
-  { label: "Tamil to English", href: "/tamil-audio-to-english/" },
+  { label: "Languages", href: "/#languages" },
   { label: "English Subtitles", href: "/english-subtitles-for-tamil-video/" },
   { label: "Free API Key", href: "/free-gemini-api-key/" },
 ] as const;
@@ -56,6 +56,6 @@ export const NETWORK_LINKS: readonly { label: string; href: string; title?: stri
   { label: "Webly – Website Tools", href: "https://webly.codelove.in", title: "Free website tools: analytics, SEO audit & site checks" },
   { label: "Minisites – Small Website", href: "https://minisites.codelove.in", title: "Free small website builder — your own site at minisites.codelove.in/yourname" },
   { label: "Noise Remover", href: "https://noiseremover.codelove.in", title: "Free AI noise remover for voice, audio and video" },
-  { label: "Audio to Text", href: "https://audiototext.codelove.in", title: "Free audio & video to text with timestamps: Tamil, Tanglish, English" },
+  { label: "Audio to Text", href: "https://audiototext.codelove.in", title: "Free audio & video to text with timestamps, in 20 languages" },
   { label: "CodeLove Apps", href: "https://apps.codelove.in", title: "Free Android games and tools (APK)" },
 ];

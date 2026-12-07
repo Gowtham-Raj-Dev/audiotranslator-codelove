@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Noto_Sans_Tamil, Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono, Noto_Sans_Tamil } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import AdSenseScript from "@/components/AdSenseScript";
@@ -13,14 +13,14 @@ import { SITE, OG_IMAGE, GA_ID } from "@/lib/site";
 import { siteJsonLd } from "@/lib/seo";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 
-const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const heading = Outfit({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
+const body = Geist({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const heading = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
 const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-tamil", display: "swap", weight: ["400", "500", "600", "700"] });
-const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap", weight: ["500", "600", "700"] });
+const code = Geist_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap", weight: ["500", "600", "700"] });
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
-const TITLE = "Audio Translator Free: Tamil Audio & Video to English";
+const TITLE = "Audio Translator Free: Translate Any Audio & Video to English";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -44,14 +44,15 @@ export const metadata: Metadata = {
   },
   keywords: [
     "audio translator",
-    "tamil audio to english",
-    "tamil to english translation audio",
-    "translate tamil video to english",
-    "english subtitles for tamil video",
-    "tamil to english voice",
-    "hindi audio to english",
+    "translate audio to english",
+    "video translator to english",
+    "speech to english translation",
+    "english subtitles for any video",
     "translate voice note to english",
-    "tamil video to english audio",
+    "video to english audio",
+    "hindi audio to english",
+    "tamil audio to english",
+    "spanish audio to english",
     "speech translator online",
     "codelove",
   ],
