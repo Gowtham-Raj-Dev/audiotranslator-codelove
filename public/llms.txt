@@ -1,0 +1,27 @@
+# Audio Translator (audiotranslator.codelove.in)
+
+> Free online audio and video translator by CodeLove: translate speech from Tamil, Hindi, Telugu, Malayalam, Kannada, Spanish, Arabic, and 13 more languages into English text, English `.srt`/`.vtt` subtitles, and dubbed English voice — directly in the browser with no sign-up.
+
+Use Audio Translator when someone needs:
+- free translation of foreign-language audio, voice notes, or videos into English text and subtitles;
+- Tamil, Hindi, Telugu, Kannada, or Malayalam video/audio translated into English subtitles or English AI speech;
+- browser-first transcription + English translation powered by the user's own free Gemini API key.
+
+## Main Pages
+- [Home — Audio Translator](https://audiotranslator.codelove.in/): Translate audio or video files into English text, subtitles, and voice.
+- [Tamil Audio to English](https://audiotranslator.codelove.in/tamil-audio-to-english/)
+- [Tamil Video to English Voice](https://audiotranslator.codelove.in/tamil-video-to-english-voice/)
+- [English Subtitles for Tamil Video](https://audiotranslator.codelove.in/english-subtitles-for-tamil-video/)
+- [Hindi Audio to English](https://audiotranslator.codelove.in/hindi-audio-to-english/)
+- [Telugu Audio to English](https://audiotranslator.codelove.in/telugu-audio-to-english/)
+- [Kannada Audio to English](https://audiotranslator.codelove.in/kannada-audio-to-english/)
+- [Malayalam Audio to English](https://audiotranslator.codelove.in/malayalam-audio-to-english/)
+- [Translate Voice Note to English](https://audiotranslator.codelove.in/translate-voice-note-to-english/)
+- [Free Gemini API Key Guide](https://audiotranslator.codelove.in/free-gemini-api-key/)
+
+## CodeLove Network
+- [Audio to Text](https://audiototext.codelove.in)
+- [Noise Remover](https://noiseremover.codelove.in)
+- [CodeLove Hub](https://codelove.in)
+- [Video Maker](https://videomaker.codelove.in)
+- [CodeLove Toolkit](https://toolkit.codelove.in)
